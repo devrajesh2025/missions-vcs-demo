@@ -1,0 +1,2604 @@
+{
+    "meta": {
+        "application_name": "VI-CarRealTime",
+        "application_version": "2026.2",
+        "date": "2026-03-04T10:00:53+01:00"
+    },
+    "mission": {
+        "name": "example_eventMission",
+        "units": {
+            "length": "meter",
+            "mass": "kilogram",
+            "force": "newton",
+            "time": "second",
+            "angle": "radian",
+            "vehicle_velocity": "m/s"
+        },
+        "events": [
+            {
+                "name": "SedanCar_bit",
+                "active": true,
+                "parameters": [
+                    {
+                        "name": "useRoadFile",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "useRoadGraphicsFile",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "useEventLapSensorDRD",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "enableIndividualRoad",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "doCustomPostprocessing",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "doCustomSolverPostprocessing",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "integrationTimeStep",
+                        "value": 0.001,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "outputTimeStep",
+                        "value": 0.01,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "roadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "fLroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "fRroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rLroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rRroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "individualRoad",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "roadGraphicsFile",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "eventLapSensorDRD",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "lapSensor",
+                        "value": "No Lap Sensor",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "No Lap Sensor",
+                                "Automatic",
+                                "User Defined"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "simulationMode",
+                        "value": "interactive",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "interactive",
+                                "files only",
+                                "live animation",
+                                "matlab simulink",
+                                "files only (obfuscated)",
+                                "publish files",
+                                "publish files obfuscated"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "integrator",
+                        "value": "Runge-Kutta midstep",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "Euler",
+                                "Runge-Kutta midstep"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tireLimits",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZMin",
+                        "value": 1000.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZMax",
+                        "value": 5000.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZStep",
+                        "value": 500.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberMin",
+                        "value": -0.05235987755982989,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberMax",
+                        "value": 0.05235987755982989,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberStep",
+                        "value": 0.008726646259971648,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipMin",
+                        "value": -0.3,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipMax",
+                        "value": 0.3,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipStep",
+                        "value": 0.05,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipMin",
+                        "value": -0.3490658503988659,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipMax",
+                        "value": 0.3490658503988659,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipStep",
+                        "value": 0.008726646259971648,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "trailerActiveFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "customPostprocessingScript",
+                        "value": "mdids://carrealtime_shared/postprocessing_scripts.tbl/brakingInTurn_report.py",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "customSolverPostprocessingScript",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsMin",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsMax",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsVelocityTolerance",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "velocity",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsSplitResults",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "driverParametersUpdate",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserAutomaticZActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleAutomaticLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleAutomaticLocationS",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationX",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationY",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationZ",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationYaw",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationPitch",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationRoll",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationX",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationY",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationZ",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationPsi",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationTheta",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationPhi",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "debugStaticFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "initialVelocity",
+                        "value": 5.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "vehicle_velocity",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "initialGear",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "steeringDemand",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "eventClass",
+                        "value": "BrakingInTurn",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "endTime",
+                        "value": 30.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "entryDistance",
+                        "value": 5.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "radius",
+                        "value": 100.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "turnDirection",
+                        "value": "left",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "left",
+                                "right"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "startTime",
+                        "value": 3.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "durationTime",
+                        "value": 25.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "brakeDeceleration",
+                        "value": 10.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "acceleration",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "steerReleaseFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "steerReleaseTime",
+                        "value": 5.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "systemFile",
+                        "value": "mdids://SedanCar/systems.tbl/SedanCar.xml",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "SedanCar_crc",
+                "active": true,
+                "parameters": [
+                    {
+                        "name": "useRoadFile",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "useRoadGraphicsFile",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "useEventLapSensorDRD",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "enableIndividualRoad",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "doCustomPostprocessing",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "doCustomSolverPostprocessing",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "integrationTimeStep",
+                        "value": 0.001,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "outputTimeStep",
+                        "value": 0.01,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "roadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "fLroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "fRroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rLroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rRroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "individualRoad",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "roadGraphicsFile",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "eventLapSensorDRD",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "lapSensor",
+                        "value": "No Lap Sensor",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "No Lap Sensor",
+                                "Automatic",
+                                "User Defined"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "simulationMode",
+                        "value": "interactive",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "interactive",
+                                "files only",
+                                "live animation",
+                                "matlab simulink",
+                                "files only (obfuscated)",
+                                "publish files",
+                                "publish files obfuscated"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "integrator",
+                        "value": "Runge-Kutta midstep",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "Euler",
+                                "Runge-Kutta midstep"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tireLimits",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZMin",
+                        "value": 1000.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZMax",
+                        "value": 5000.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZStep",
+                        "value": 500.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberMin",
+                        "value": -0.05235987755982989,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberMax",
+                        "value": 0.05235987755982989,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberStep",
+                        "value": 0.008726646259971648,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipMin",
+                        "value": -0.3,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipMax",
+                        "value": 0.3,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipStep",
+                        "value": 0.05,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipMin",
+                        "value": -0.3490658503988659,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipMax",
+                        "value": 0.3490658503988659,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipStep",
+                        "value": 0.008726646259971648,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "trailerActiveFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "customPostprocessingScript",
+                        "value": "mdids://carrealtime_shared/postprocessing_scripts.tbl/constantRadiusCornering_report.py",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "customSolverPostprocessingScript",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsMin",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsMax",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsVelocityTolerance",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "velocity",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsSplitResults",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "driverParametersUpdate",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserAutomaticZActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleAutomaticLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleAutomaticLocationS",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationX",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationY",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationZ",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationYaw",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationPitch",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationRoll",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationX",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationY",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationZ",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationPsi",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationTheta",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationPhi",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "debugStaticFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "initialVelocity",
+                        "value": 5.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "vehicle_velocity",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "initialGear",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "steeringDemand",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "eventClass",
+                        "value": "ConstantRadiusCornering",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "endTime",
+                        "value": 30.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "entryDistance",
+                        "value": 5.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "radius",
+                        "value": 100.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "turnDirection",
+                        "value": "left",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "left",
+                                "right"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "startTime",
+                        "value": 3.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "durationTime",
+                        "value": 25.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "finalVelocity",
+                        "value": 30.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "vehicle_velocity",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "shiftGears",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "steerReleaseFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "steerReleaseTime",
+                        "value": 5.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "systemFile",
+                        "value": "mdids://SedanCar/systems.tbl/SedanCar.xml",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "SedanCar_bra",
+                "active": true,
+                "parameters": [
+                    {
+                        "name": "useRoadFile",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "useRoadGraphicsFile",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "useEventLapSensorDRD",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "enableIndividualRoad",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "doCustomPostprocessing",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "doCustomSolverPostprocessing",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "integrationTimeStep",
+                        "value": 0.001,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "outputTimeStep",
+                        "value": 0.01,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "roadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "fLroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "fRroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rLroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rRroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "individualRoad",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "roadGraphicsFile",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "eventLapSensorDRD",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "lapSensor",
+                        "value": "No Lap Sensor",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "No Lap Sensor",
+                                "Automatic",
+                                "User Defined"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "simulationMode",
+                        "value": "interactive",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "interactive",
+                                "files only",
+                                "live animation",
+                                "matlab simulink",
+                                "files only (obfuscated)",
+                                "publish files",
+                                "publish files obfuscated"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "integrator",
+                        "value": "Runge-Kutta midstep",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "Euler",
+                                "Runge-Kutta midstep"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tireLimits",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZMin",
+                        "value": 1000.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZMax",
+                        "value": 5000.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZStep",
+                        "value": 500.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberMin",
+                        "value": -0.05235987755982989,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberMax",
+                        "value": 0.05235987755982989,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberStep",
+                        "value": 0.008726646259971648,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipMin",
+                        "value": -0.3,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipMax",
+                        "value": 0.3,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipStep",
+                        "value": 0.05,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipMin",
+                        "value": -0.3490658503988659,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipMax",
+                        "value": 0.3490658503988659,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipStep",
+                        "value": 0.008726646259971648,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "trailerActiveFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "customPostprocessingScript",
+                        "value": "mdids://carrealtime_shared/postprocessing_scripts.tbl/straightBraking_report.py",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "customSolverPostprocessingScript",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsMin",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsMax",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsVelocityTolerance",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "velocity",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsSplitResults",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "driverParametersUpdate",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserAutomaticZActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleAutomaticLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleAutomaticLocationS",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationX",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationY",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationZ",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationYaw",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationPitch",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationRoll",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationX",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationY",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationZ",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationPsi",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationTheta",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationPhi",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "debugStaticFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "initialVelocity",
+                        "value": 25.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "vehicle_velocity",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "initialGear",
+                        "value": 3,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "steeringDemand",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "eventClass",
+                        "value": "StraightBraking",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "endTime",
+                        "value": 10.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "openLoopBrake",
+                        "value": "yes",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "yes",
+                                "no"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "straightLine",
+                        "value": "yes",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "yes",
+                                "no"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "targetAcceleration",
+                        "value": 10.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "acceleration",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "brakeDemand",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "startTime",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rampupTime",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "systemFile",
+                        "value": "mdids://SedanCar/systems.tbl/SedanCar.xml",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "SedanCar_acc",
+                "active": true,
+                "parameters": [
+                    {
+                        "name": "useRoadFile",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "useRoadGraphicsFile",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "useEventLapSensorDRD",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "enableIndividualRoad",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "doCustomPostprocessing",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "doCustomSolverPostprocessing",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "integrationTimeStep",
+                        "value": 0.001,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "outputTimeStep",
+                        "value": 0.01,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "roadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "fLroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "fRroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rLroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rRroadFile",
+                        "value": "mdids://carrealtime_shared/roads.tbl/flat_straight.rdf",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "individualRoad",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "roadGraphicsFile",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "eventLapSensorDRD",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "lapSensor",
+                        "value": "No Lap Sensor",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "No Lap Sensor",
+                                "Automatic",
+                                "User Defined"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "simulationMode",
+                        "value": "interactive",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "interactive",
+                                "files only",
+                                "live animation",
+                                "matlab simulink",
+                                "files only (obfuscated)",
+                                "publish files",
+                                "publish files obfuscated"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "integrator",
+                        "value": "Runge-Kutta midstep",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "Euler",
+                                "Runge-Kutta midstep"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tireLimits",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZMin",
+                        "value": 1000.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZMax",
+                        "value": 5000.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLFZStep",
+                        "value": 500.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "force",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberMin",
+                        "value": -0.05235987755982989,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberMax",
+                        "value": 0.05235987755982989,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLCamberStep",
+                        "value": 0.008726646259971648,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipMin",
+                        "value": -0.3,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipMax",
+                        "value": 0.3,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLongitudinalSlipStep",
+                        "value": 0.05,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipMin",
+                        "value": -0.3490658503988659,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipMax",
+                        "value": 0.3490658503988659,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "tLLateralSlipStep",
+                        "value": 0.008726646259971648,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "trailerActiveFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "customPostprocessingScript",
+                        "value": "mdids://carrealtime_shared/postprocessing_scripts.tbl/straightAcceleration_report.py",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "customSolverPostprocessingScript",
+                        "value": "",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsMin",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsMax",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsVelocityTolerance",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "velocity",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "multipleLapsSplitResults",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "driverParametersUpdate",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserAutomaticZActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleAutomaticLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleAutomaticLocationS",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationX",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationY",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserLocationZ",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationYaw",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationPitch",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserOrientationRoll",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationActive",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationX",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationY",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefLocationZ",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "length",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationPsi",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationTheta",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "vehicleUserStdTireRefOrientationPhi",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "debugStaticFlag",
+                        "value": false,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "initialVelocity",
+                        "value": 5.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "vehicle_velocity",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "initialGear",
+                        "value": 1,
+                        "meta": {
+                            "type": "int",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "steeringDemand",
+                        "value": 0.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "angle",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "eventClass",
+                        "value": "StraightAcceleration",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "endTime",
+                        "value": 120.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "openLoopThrottle",
+                        "value": "no",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "yes",
+                                "no"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "straightLine",
+                        "value": "yes",
+                        "meta": {
+                            "type": "Enum",
+                            "choices": [
+                                "yes",
+                                "no"
+                            ],
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "shiftGears",
+                        "value": true,
+                        "meta": {
+                            "type": "bool",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "targetAcceleration",
+                        "value": 10.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "acceleration",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "throttleDemand",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "startTime",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "rampupTime",
+                        "value": 1.0,
+                        "meta": {
+                            "type": "float",
+                            "units": "time",
+                            "visible": false
+                        }
+                    },
+                    {
+                        "name": "systemFile",
+                        "value": "mdids://SedanCar/systems.tbl/SedanCar.xml",
+                        "meta": {
+                            "type": "str",
+                            "visible": false
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
